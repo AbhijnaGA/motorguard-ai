@@ -1,0 +1,17 @@
+MOTORGUARD AI — START HERE (Windows 10/11)
+========================================
+
+1. Install Python 3.12+ and Node.js 20+ if they are not already installed.
+2. Extract this ZIP into a normal folder (for example C:\MOTORGUARD-AI).
+3. Double-click setup_windows.bat and let it finish. It installs dependencies, regenerates the 10,500-row demo dataset, trains the ML models, and installs the website packages. Internet is needed for the first install.
+4. Double-click start_motorguard.bat.
+5. Open http://localhost:5173 if the browser does not open automatically.
+6. Click Start demo stream to watch the dashboard update.
+
+IMPORTANT
+- The default readings and first model are synthetic demonstration data, not real motor measurements.
+- The assistant starts with a grounded local fallback. For a conversational local LLM, install Ollama and configure OLLAMA_BASE_URL and OLLAMA_MODEL as described in README.md.
+- ESP32 integration requires suitable wiring, sensor libraries, a real motor setup, Wi-Fi configuration and the PC's LAN IP in the firmware.
+- Do not put this development API on the public internet as-is.
+
+If setup fails, copy the last error message and ask for help fixing it.
