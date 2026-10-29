@@ -49,7 +49,7 @@ async def lifespan(app: FastAPI):
         ]
 
         for i in range(32):
-            scenario = "normal" if i < 24 else scenarios[i - 24]
+            scenario = "normal" if i < 24 else scenarios[(i - 24) % len(scenarios)]
             sample = make_sample(scenario, rng, float(i))
 
             payload = {
