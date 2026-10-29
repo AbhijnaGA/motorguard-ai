@@ -1,0 +1,232 @@
+{
+  "model_version": "motor-rf-1.0",
+  "trained_at_utc": "2026-10-29T12:13:39.911863+00:00",
+  "dataset_path": "data/motor_sensor_dataset.csv",
+  "data_source": "SYNTHETIC DEMONSTRATION DATA",
+  "dataset_rows": 10500,
+  "train_rows": 8400,
+  "test_rows": 2100,
+  "train_runs": 84,
+  "test_runs": 21,
+  "classes": [
+    "abnormal_load",
+    "combined_anomaly",
+    "imbalance",
+    "increased_vibration",
+    "misalignment_like",
+    "normal",
+    "rpm_instability"
+  ],
+  "features": [
+    "vibration_rms",
+    "peak_vibration",
+    "crest_factor",
+    "dominant_frequency_hz",
+    "rpm",
+    "voltage_v",
+    "current_a",
+    "power_w",
+    "rpm_variability_pct",
+    "accel_x_rms",
+    "accel_y_rms",
+    "accel_z_rms"
+  ],
+  "accuracy": 0.9995238095238095,
+  "weighted_precision": 0.9995253915519697,
+  "weighted_recall": 0.9995238095238095,
+  "weighted_f1": 0.9995238082010545,
+  "classification_report": {
+    "abnormal_load": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 300.0
+    },
+    "combined_anomaly": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 300.0
+    },
+    "imbalance": {
+      "precision": 1.0,
+      "recall": 0.9966666666666667,
+      "f1-score": 0.998330550918197,
+      "support": 300.0
+    },
+    "increased_vibration": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 300.0
+    },
+    "misalignment_like": {
+      "precision": 0.9966777408637874,
+      "recall": 1.0,
+      "f1-score": 0.9983361064891847,
+      "support": 300.0
+    },
+    "normal": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 300.0
+    },
+    "rpm_instability": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 300.0
+    },
+    "accuracy": 0.9995238095238095,
+    "macro avg": {
+      "precision": 0.9995253915519696,
+      "recall": 0.9995238095238095,
+      "f1-score": 0.9995238082010545,
+      "support": 2100.0
+    },
+    "weighted avg": {
+      "precision": 0.9995253915519697,
+      "recall": 0.9995238095238095,
+      "f1-score": 0.9995238082010545,
+      "support": 2100.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "abnormal_load",
+      "combined_anomaly",
+      "imbalance",
+      "increased_vibration",
+      "misalignment_like",
+      "normal",
+      "rpm_instability"
+    ],
+    "values": [
+      [
+        300,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        300,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        299,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        300,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        300,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        300,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        300
+      ]
+    ]
+  },
+  "feature_importance": [
+    {
+      "feature": "dominant_frequency_hz",
+      "importance": 0.210725399570005
+    },
+    {
+      "feature": "rpm_variability_pct",
+      "importance": 0.15309444550013546
+    },
+    {
+      "feature": "peak_vibration",
+      "importance": 0.11341091646654092
+    },
+    {
+      "feature": "vibration_rms",
+      "importance": 0.09846483654266437
+    },
+    {
+      "feature": "current_a",
+      "importance": 0.09617169942581766
+    },
+    {
+      "feature": "accel_x_rms",
+      "importance": 0.08336191489658708
+    },
+    {
+      "feature": "rpm",
+      "importance": 0.07070522971954354
+    },
+    {
+      "feature": "power_w",
+      "importance": 0.0659657169712517
+    },
+    {
+      "feature": "crest_factor",
+      "importance": 0.036389077584685736
+    },
+    {
+      "feature": "accel_z_rms",
+      "importance": 0.03171171107346128
+    },
+    {
+      "feature": "accel_y_rms",
+      "importance": 0.026819472900578782
+    },
+    {
+      "feature": "voltage_v",
+      "importance": 0.013179579348728399
+    }
+  ],
+  "anomaly_score_reference": {
+    "normal_p05": -4.434386885465713e-17,
+    "normal_median": 0.07356376159906766,
+    "normal_p95": 0.11906844848179973
+  },
+  "limitations": [
+    "Synthetic or uploaded data must be validated for provenance and label quality.",
+    "Synthetic evaluation is not evidence of real-motor fault detection accuracy.",
+    "Predicted class is a possible operating pattern, not a confirmed physical diagnosis.",
+    "Classifier probabilities are uncalibrated scores; they are not guaranteed probabilities."
+  ]
+}

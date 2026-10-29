@@ -1,0 +1,38 @@
+{
+  "dataset_name": "MOTORGUARD AI synthetic motor sensor dataset",
+  "source": "SYNTHETIC DEMONSTRATION DATA \u2014 not measured from real hardware",
+  "seed": 20261029,
+  "rows": 10500,
+  "runs": 105,
+  "rows_per_run": 100,
+  "classes": [
+    "normal",
+    "increased_vibration",
+    "imbalance",
+    "misalignment_like",
+    "abnormal_load",
+    "rpm_instability",
+    "combined_anomaly"
+  ],
+  "features": [
+    "vibration_rms",
+    "peak_vibration",
+    "crest_factor",
+    "dominant_frequency_hz",
+    "rpm",
+    "voltage_v",
+    "current_a",
+    "power_w",
+    "rpm_variability_pct",
+    "accel_x_rms",
+    "accel_y_rms",
+    "accel_z_rms"
+  ],
+  "assumptions": [
+    "Features are illustrative distributions designed to exercise the ML pipeline.",
+    "Labels are generated from the scenario used to create each synthetic run.",
+    "Distributions are not calibrated to a specific motor, sensor mounting, motor driver, or load.",
+    "Synthetic metrics must not be interpreted as real-world diagnostic accuracy."
+  ],
+  "generated_utc": "2026-10-29T12:08:44.305668+00:00"
+}
