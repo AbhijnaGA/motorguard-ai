@@ -19,21 +19,52 @@ ROOT=Path(__file__).resolve().parents[2]
 UPLOADED_DATASET=ROOT/"data"/"user_training_dataset.csv"
 UPLOADED_METADATA=ROOT/"data"/"user_training_metadata.json"
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db()
+
     with connection() as c:
-        n=c.execute("SELECT COUNT(*) AS n FROM readings").fetchone()["n"]
-    if n==0:
-        # Seed only clearly marked demo readings so the first dashboard is not blank.
-        rng=np.random.default_rng(204)
-        now=datetime.now(timezone.utc)
+        n = c.execute(
+            "SELECT COUNT(*) AS n FROM readings"
+        ).fetchone()["n"]
+
+    if n == 0:
+        # Seed clearly marked demo readings.
+        rng = np.random.default_rng(204)
+        now = datetime.now(timezone.utc)
+
+        scenarios = [
+            "increased_vibration",
+            "imbalance",
+            "normal",
+            "rpm_instability",
+        ]
+
         for i in range(32):
-            scenario="normal" if i<24 else ["increased_vibration","imbalance","normal","rpm_instability"][i-24]
-            sample=make_sample(scenario,rng,float(i))
-            payload={**sample,"timestamp":(now-timedelta(seconds=(32-i)*5)).isoformat(),"source":"demo","device_id":"demo-simulator","power_w":sample["voltage_v"]*sample["current_a"]}
+            if i < 24:
+                scenario = "normal"
+            else:
+                scenario = scenarios[(i - 24) % len(scenarios)]
+
+            sample = make_sample(scenario, rng, float(i))
+
+            payload = {
+                **sample,
+                "timestamp": (
+                    now - timedelta(seconds=(32 - i) * 5)
+                ).isoformat(),
+                "source": "demo",
+                "device_id": "demo-simulator",
+                "power_w": (
+                    sample["voltage_v"] * sample["current_a"]
+                ),
+            }
+
             _insert_reading(payload)
+
     yield
+
 
 app=FastAPI(title="MOTORGUARD AI API",version="1.0.0",description="Motor sensor monitoring, machine learning inference, alerts, and local assistant.",lifespan=lifespan)
 app.add_middleware(CORSMiddleware,allow_origins=["http://localhost:5173","http://127.0.0.1:5173","http://localhost:4173"],allow_credentials=False,allow_methods=["GET","POST","OPTIONS"],allow_headers=["*"])
